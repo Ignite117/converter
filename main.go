@@ -46,19 +46,22 @@ func ParseValut(Valut string) bool {
 	return true
 }
 func calculate(count float64, stValut string, endValut string) float64 {
+	USD := map[string]float64{"EUR": 0.91, "RUB": 82.83}
+	EUR := map[string]float64{"USD": 1 / USD["EUR"], "RUB": 1 / USD["EUR"] * USD["RUB"]}
+	RUB := map[string]float64{"EUR": 1 / EUR["RUB"], "USD": 1 / USD["RUB"]}
 	switch {
 	case stValut == "USD" && endValut == "EUR":
-		return USD_TO_EUR * count
+		return USD["EUR"] * count
 	case stValut == "EUR" && endValut == "USD":
-		return 1 / USD_TO_EUR * count
+		return EUR["USD"] * count
 	case stValut == "USD" && endValut == "RUB":
-		return USD_TO_RUB * count
+		return USD["RUB"] * count
 	case stValut == "RUB" && endValut == "USD":
-		return 1 / USD_TO_RUB * count
+		return RUB["USD"] * count
 	case stValut == "EUR" && endValut == "RUB":
-		return EUR_TO_RUB * count
+		return EUR["RUB"] * count
 	case stValut == "RUB" && endValut == "EUR":
-		return 1 / EUR_TO_RUB * count
+		return RUB["EUR"] * count
 	}
 	return 0.0
 }
