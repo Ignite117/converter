@@ -47,7 +47,7 @@ func ParseValut(Valut string) bool {
 }
 func calculate(count float64, stValut string, endValut string) float64 {
 	KURS := map[string]map[string]float64{"USD": {"EUR": 0.91, "RUB": 82.83}, "EUR": {"USD": 1 / USD_TO_EUR, "RUB": 1 / USD_TO_EUR * USD_TO_RUB}, "RUB": {"EUR": 1 / EUR_TO_RUB, "USD": 1 / USD_TO_RUB}}
-	return KURS[stValut][endValut]
+	return KURS[stValut][endValut] * count
 }
 func main() {
 	var count float64
