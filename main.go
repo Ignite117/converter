@@ -9,6 +9,8 @@ const USD_TO_EUR = 0.91
 const USD_TO_RUB = 82.83
 const EUR_TO_RUB = 1 / USD_TO_EUR * USD_TO_RUB
 
+var KURS = map[string]map[string]float64{"USD": {"EUR": 0.91, "RUB": 82.83}, "EUR": {"USD": 1 / USD_TO_EUR, "RUB": EUR_TO_RUB}, "RUB": {"EUR": 1 / EUR_TO_RUB, "USD": 1 / USD_TO_RUB}}
+
 func getUserInputValut(prev string) string {
 	var per string
 	for {
@@ -46,7 +48,6 @@ func ParseValut(Valut string) bool {
 	return true
 }
 func calculate(count float64, stValut string, endValut string) float64 {
-	KURS := map[string]map[string]float64{"USD": {"EUR": 0.91, "RUB": 82.83}, "EUR": {"USD": 1 / USD_TO_EUR, "RUB": 1 / USD_TO_EUR * USD_TO_RUB}, "RUB": {"EUR": 1 / EUR_TO_RUB, "USD": 1 / USD_TO_RUB}}
 	return KURS[stValut][endValut] * count
 }
 func main() {
