@@ -9,8 +9,6 @@ const USD_TO_EUR = 0.91
 const USD_TO_RUB = 82.83
 const EUR_TO_RUB = 1 / USD_TO_EUR * USD_TO_RUB
 
-var KURS = map[string]map[string]float64{"USD": {"EUR": 0.91, "RUB": 82.83}, "EUR": {"USD": 1 / USD_TO_EUR, "RUB": EUR_TO_RUB}, "RUB": {"EUR": 1 / EUR_TO_RUB, "USD": 1 / USD_TO_RUB}}
-
 func getUserInputValut(prev string) string {
 	var per string
 	for {
@@ -47,10 +45,11 @@ func ParseValut(Valut string) bool {
 	}
 	return true
 }
-func calculate(count float64, stValut string, endValut string) float64 {
+func calculate(count float64, stValut string, endValut string, KURS map[string]map[string]float64) float64 {
 	return KURS[stValut][endValut] * count
 }
 func main() {
+	var KURS = map[string]map[string]float64{"USD": {"EUR": 0.91, "RUB": 82.83}, "EUR": {"USD": 1 / USD_TO_EUR, "RUB": EUR_TO_RUB}, "RUB": {"EUR": 1 / EUR_TO_RUB, "USD": 1 / USD_TO_RUB}}
 	var count float64
 	var stValut, endValut string
 	for {
@@ -61,7 +60,7 @@ func main() {
 		fmt.Println("Итоговая валюта(USD/RUB/EUR):")
 		endValut = getUserInputValut(stValut)
 		fmt.Println("Итог:")
-		total := calculate(count, stValut, endValut)
+		total := calculate(count, stValut, endValut, KURS)
 		fmt.Println(total)
 
 	}
